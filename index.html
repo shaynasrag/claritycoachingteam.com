@@ -221,7 +221,12 @@
             <summary><span>{% include t.html v=w.label %}</span> {% include t.html v=w.title %}</summary>
             <ol class="agenda">
               {%- for a in w.agenda %}
-              <li><span class="min">{% include t.html v=a.minutes %}</span><p><strong>{% include t.html v=a.title %}</strong> {% include t.html v=a.text %}</p></li>
+              {%- assign mins = a.minutes | default: "" | strip -%}
+              {%- if mins != "" %}
+              <li><span class="min">{% include t.html v=mins %}</span><p><strong>{% include t.html v=a.title %}</strong> {% include t.html v=a.text %}</p></li>
+              {%- else %}
+              <li class="no-min"><p><strong>{% include t.html v=a.title %}</strong> {% include t.html v=a.text %}</p></li>
+              {%- endif %}
               {%- endfor %}
             </ol>
             {%- if w.note and w.note != "" %}
