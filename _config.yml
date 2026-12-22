@@ -1,0 +1,9 @@
+# GitHub Pages builds the site with Jekyll using this file.
+# The page text lives in _data/site.yml (edited in Pages CMS).
+title: The Clarity Compass
+exclude:
+  - README.md
+  - run-local.sh
+  - Gemfile
+  - Gemfile.lock
+  - vendor

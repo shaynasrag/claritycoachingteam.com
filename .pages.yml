@@ -1,0 +1,285 @@
+# Pages CMS settings: what the team can edit at app.pagescms.org.
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  - name: images
+    label: Photos
+    input: assets
+    output: /assets
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 2MB
+
+content:
+  - name: site
+    label: Website
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: seo
+        label: Search engines and link previews
+        type: object
+        fields:
+          - name: title
+            label: Browser tab and search result title
+            type: string
+            required: true
+          - name: description
+            label: Search result description
+            type: text
+          - name: share_description
+            label: Description shown when the link is shared
+            type: text
+
+      - name: apply_button
+        label: Apply button text
+        description: Used on every "Apply" button on the page.
+        type: string
+        required: true
+
+      - name: hero
+        label: 1. Top of the page
+        type: object
+        fields:
+          - { name: kicker, label: Small line above the headline, type: string }
+          - { name: heading, label: Headline, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }
+          - { name: webinar_link, label: Webinar link text, type: string }
+          - name: facts
+            label: Three quick facts
+            type: object
+            list: { min: 1, max: 4 }
+            fields:
+              - { name: title, label: Bold part, type: string }
+              - { name: text, label: Rest of the fact, type: string }
+          - name: photo
+            label: Photo
+            description: Leave empty to show the placeholder box.
+            type: image
+            options: { media: images }
+          - name: photo_description
+            label: Photo description for screen readers
+            description: Describe what the photo shows, in one sentence.
+            type: string
+          - name: photo_placeholder
+            label: Placeholder text when there is no photo
+            type: string
+
+      - name: stakes
+        label: 2. Dark band (what's at stake)
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: body, label: Paragraph, type: text }
+          - { name: belief, label: Closing line, type: string }
+
+      - name: benefits
+        label: 3. What you'll leave with
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Benefits
+            type: object
+            list:
+              min: 1
+              max: 4
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values:
+                    - { value: compass, label: Compass }
+                    - { value: path, label: Steps }
+                    - { value: calendar, label: Calendar }
+                    - { value: coach, label: Person with speech bubble }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+
+      - name: coaches
+        label: 4. Coaches
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: people
+            label: Coaches
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - name: photo
+                label: Photo
+                description: Shown as a square. Faces near the top third crop best.
+                type: image
+                options: { media: images }
+              - { name: role, label: Role and company, type: string }
+              - { name: bio, label: Bio, type: text }
+              - name: linkedin
+                label: LinkedIn address
+                description: Full address starting with https://. Leave empty to hide the link.
+                type: string
+              - name: website
+                label: Website address
+                description: Full address starting with https://. Leave empty to hide the link.
+                type: string
+
+      - name: how
+        label: 5. How it works
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - name: steps
+            label: Steps
+            description: Numbered automatically in this order.
+            type: object
+            list:
+              min: 1
+              max: 4
+              collapsible: { collapsed: true, summary: "{when}: {title}" }
+            fields:
+              - { name: when, label: When, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: promises_heading, label: Promises heading, type: string }
+          - { name: promises, label: Promises, type: string, list: true }
+
+      - name: exercise
+        label: 6. Wheel exercise and session plans
+        description: The wheel itself stays in code.
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: privacy_note, label: Privacy note, type: string }
+          - { name: plans_heading, label: Session plans heading, type: string }
+          - name: weeks
+            label: Session plans
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{label}: {title}" }
+            fields:
+              - { name: label, label: Week label, type: string }
+              - { name: title, label: Title, type: string }
+              - name: agenda
+                label: Agenda
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{minutes}: {title}" }
+                fields:
+                  - { name: minutes, label: Length, description: "For example: 10 min", type: string }
+                  - { name: title, label: Bold title, type: string }
+                  - { name: text, label: Text, type: text }
+              - { name: note, label: Note under the agenda, description: Optional., type: string }
+
+      - name: testimonials
+        label: 7. Testimonials
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: items
+            label: Testimonials
+            description: Use only real quotes, with the person's permission.
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: quote, label: Quote, type: text }
+              - { name: name, label: Name, type: string }
+              - { name: role, label: Role or situation, type: string }
+              - name: photo
+                label: Photo
+                description: Optional. Shown as a small circle.
+                type: image
+                options: { media: images }
+
+      - name: webinar
+        label: 8. Webinar
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: date, label: Date, description: "Shown in bold. For example: Tuesday, March 2, 2027", type: string }
+          - { name: time, label: Time, description: "Include the time zone. For example: 5:00 to 6:00pm Pacific", type: string }
+          - { name: cost, label: Cost, description: "For example: Free", type: string }
+          - { name: description, label: What the webinar covers, type: text }
+          - { name: perk, label: Webinar price offer, type: text }
+          - { name: signup_text, label: Text in the sign-up box, type: text }
+          - { name: button, label: Button text, type: string }
+
+      - name: pricing
+        label: 9. Pricing and dates
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: facts
+            label: Dates and details
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{label}" }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: value, label: Details, type: string }
+          - { name: price_label, label: Line above the price, type: string }
+          - { name: price, label: Price, type: string }
+          - { name: price_note, label: Line under the price, type: string }
+          - { name: includes, label: What's included, type: string, list: true }
+          - name: extras
+            label: Extra notes
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{label}" }
+            fields:
+              - { name: label, label: Bold start, type: string }
+              - { name: text, label: Rest of the note, type: text }
+
+      - name: faq
+        label: 10. Questions
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: note, label: Note beside the questions, type: text }
+          - name: questions
+            label: Questions
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{question}" }
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: text }
+
+      - name: apply
+        label: 11. Application
+        description: The form's connection to Formspree stays in code.
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: success_line, label: Picture of success, type: text }
+          - { name: note, label: Note about applications, type: text }
+          - name: form
+            label: Form wording
+            type: object
+            fields:
+              - { name: name_label, label: Name field label, type: string }
+              - { name: email_label, label: Email field label, type: string }
+              - { name: stage_question, label: '"Which sounds most like you" question', type: string }
+              - { name: stage_options, label: Answers to choose from, type: string, list: true }
+              - { name: hope_question, label: '"What would you like" question', type: string }
+              - { name: webinar_question, label: Webinar question, type: string }
+              - name: webinar_seat
+                label: "Webinar answer: save a seat"
+                description: The "Save my webinar seat" button selects this answer.
+                type: string
+              - { name: webinar_attended, label: "Webinar answer: attended", type: string }
+              - { name: webinar_not_now, label: "Webinar answer: not now", type: string }
+              - { name: scholarship, label: Scholarship checkbox, type: string }
+              - { name: submit, label: Send button, type: string }
+
+      - name: footer
+        label: 12. Footer
+        type: object
+        fields:
+          - { name: oneliner, label: One-line summary, type: text }
+          - { name: copyright, label: Copyright line, type: string }

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Prints one text field from _data/site.yml, made safe for HTML.
+  Text that starts with "[" is shown as a highlighted placeholder.
+  Usage: {% include t.html v=site.data.site.hero.heading %}
+{%- endcomment -%}
+{%- assign _v = include.v | default: "" | strip -%}
+{%- assign _first = _v | slice: 0 -%}
+{%- if _first == "[" -%}<span class="ph">{{ _v | escape }}</span>{%- else -%}{{ _v | escape }}{%- endif -%}

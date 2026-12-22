@@ -119,6 +119,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   aspect-ratio: 4 / 3; border-radius: var(--r-lg);
   background: var(--warm); border: 2px dashed var(--line-warm);
 }
+.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); }
 
 /* Stakes */
 .stakes { background: var(--ink); color: #e6ecf1; padding: 64px 0; }
@@ -220,6 +221,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .testimonial blockquote { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.5; }
 .testimonial figcaption { display: flex; gap: 14px; align-items: center; font-size: var(--fs-small); line-height: 1.8; }
 .ph-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--warm); border: 2px dashed var(--line-warm); flex: none; }
+.t-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
 
 /* Webinar (transitional CTA) */
 .webinar-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
