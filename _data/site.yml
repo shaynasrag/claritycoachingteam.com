@@ -65,9 +65,7 @@ coaches:
   people:
     - name: Alisa Bennett
       photo: /assets/alisa-bennett.jpg
-      role: >-
-        Executive coach and organization development consultant, Owl Canyon
-        Consulting
+      role: Owl Canyon Consulting
       bio: >-
         Alisa builds leadership programs where people practice the conversations
         they’re about to face, then coaches them afterward so the change holds.
@@ -78,7 +76,7 @@ coaches:
       website: https://owlcanyonconsulting.com/
     - name: Shannon P. Bartlett
       photo: /assets/shannon-bartlett.jpg
-      role: Founder and principal, Cento Clarity
+      role: Cento Clarity
       bio: >-
         Shannon spent more than twenty years in mission-driven organizations:
         courtrooms, law schools and, as the inaugural Chief Community Engagement
@@ -89,7 +87,7 @@ coaches:
       website: https://www.centoclarity.com/
     - name: Shayna Sragovicz
       photo: /assets/shayna-sragovicz.png
-      role: Certified Professional Integrative Coach, founder of KA Coaching
+      role: KA Coaching
       bio: >-
         Shayna recently transitioned out of a career in tech at Microsoft after
         studying computer science at Yale University. Shayna created KA Coaching
@@ -143,8 +141,7 @@ exercise:
             Career decisions made in isolation often fix the job and break
             something else.
         - title: Possible directions.
-          text: >-
-            Write two or three. Reshaping your current role counts.
+          text: Write two or three. Reshaping your current role counts.
     - label: Week 2
       title: The story that keeps you stuck
       agenda:
