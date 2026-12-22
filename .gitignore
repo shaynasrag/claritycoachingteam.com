@@ -1,0 +1,13 @@
+# macOS and editor files
+.DS_Store
+*.swp
+.vscode/
+
+# Local environment and key files: never publish
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
